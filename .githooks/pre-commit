@@ -1,0 +1,27 @@
+#!/usr/bin/env sh
+
+echo "=========================================="
+echo "[pre-commit] Executando testes unitários..."
+echo "=========================================="
+
+if [ -f "./mvnw" ]; then
+  MVN_CMD="./mvnw"
+elif command -v mvn >/dev/null 2>&1; then
+  MVN_CMD="mvn"
+else
+  echo "[pre-commit] ERRO: Maven não encontrado no PATH e ./mvnw não existe."
+  exit 1
+fi
+
+if ! $MVN_CMD -B test -Dtest="br.edu.boletim.unitario.*Test" -DfailIfNoTests=true; then
+  echo "=========================================="
+  echo "[pre-commit] COMMIT BLOQUEADO: existem testes unitários falhando!"
+  echo "Corrija os testes antes de realizar o commit."
+  echo "=========================================="
+  exit 1
+fi
+
+echo "=========================================="
+echo "[pre-commit] Testes unitários aprovados! Commit liberado."
+echo "=========================================="
+exit 0
