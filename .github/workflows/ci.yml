@@ -1,0 +1,26 @@
+name: CI - Testes Automatizados
+
+on:
+  pull_request:
+    branches:
+      - master
+      - main
+
+jobs:
+  testes:
+    name: Executar Testes Maven
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Executar todos os testes
+        run: mvn -B test

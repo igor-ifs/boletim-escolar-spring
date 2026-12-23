@@ -17,6 +17,8 @@ public class BoletimService {
     private final NotaRepositorio notaRepositorio;
     private final NotificadorEmail notificadorEmail;
     private final CalculadoraMedia calculadoraMedia;
+    private final double notaAprovacao;
+    private final double notaRecuperacao;
 
     @Autowired
     public BoletimService(NotaRepositorio notaRepositorio,
@@ -27,6 +29,8 @@ public class BoletimService {
         this.notaRepositorio = notaRepositorio;
         this.notificadorEmail = notificadorEmail;
         this.calculadoraMedia = calculadoraMedia;
+        this.notaAprovacao = notaAprovacao;
+        this.notaRecuperacao = notaRecuperacao;
     }
 
     public void registrarNotas(String aluno, double... notas) {
@@ -52,10 +56,10 @@ public class BoletimService {
     }
 
     private StatusAprovacao definirStatus(double media) {
-        if (media >= 7.0) {
+        if (media >= notaAprovacao) {
             return StatusAprovacao.APROVADO;
         }
-        if (media >= 5.0) {
+        if (media >= notaRecuperacao) {
             return StatusAprovacao.RECUPERACAO;
         }
         return StatusAprovacao.REPROVADO;
